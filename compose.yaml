@@ -10,5 +10,10 @@ services:
         required: false
     volumes:
       - .:/app
+      # Mantém o node_modules do container (musl) separado do host (glibc)
+      - node_modules:/app/node_modules
     ports:
       - '3000:3000'
+
+volumes:
+  node_modules:

@@ -1,0 +1,34 @@
+// Formato: https://containers.dev/implementors/json_reference/
+{
+  "name": "API Shop",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "app",
+  "workspaceFolder": "/app",
+  // Mantém o container vivo sem rodar o CMD (pnpm start:dev) antes do install
+  "overrideCommand": true,
+  "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "node",
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "configureZshAsDefaultShell": true,
+      "upgradePackages": false
+    },
+    "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {},
+    "ghcr.io/devcontainer-config/features/dot-config:5": {}
+  },
+  "forwardPorts": [3000],
+  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "oxc.oxc-vscode",
+        "editorconfig.editorconfig",
+        "vitest.explorer"
+      ]
+    }
+  }
+}

@@ -31,6 +31,14 @@
 $ pnpm install
 ```
 
+## Dev container (VS Code)
+
+1. Com o Docker em execução, abra o projeto no VS Code com a extensão [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) instalada.
+2. Na paleta de comandos, selecione **Dev Containers: Reopen in Container**. Na primeira abertura, o VS Code monta o container a partir do `compose.yaml` e instala as dependências com `pnpm install --frozen-lockfile`.
+3. No terminal integrado, rode `pnpm start:dev`. A porta 3000 é encaminhada para o host.
+
+O código fica na pasta do projeto, montada em `/app`. O `node_modules` fica num volume do Docker, separado do host, porque os binários nativos (oxlint, rolldown) são diferentes no Alpine (musl) e no host (glibc). Depois de puxar alterações no lockfile, rode `pnpm install --frozen-lockfile` dentro do container.
+
 ## Compile and run the project
 
 ```bash

@@ -1,12 +1,16 @@
 FROM node:26-alpine
 
-RUN apk add --no-cache openssl
+# bash, git e libstdc++ são exigidos pelo VS Code Server dentro do dev container
+RUN apk add --no-cache bash git libstdc++ openssh-client openssl
 
 COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
 
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 WORKDIR /app
+
+# O volume de node_modules herda o dono desta pasta na primeira montagem
+RUN mkdir -p node_modules && chown -R node:node /app
 
 # O usuário "node" (uid 1000) já existe na imagem oficial
 USER node
