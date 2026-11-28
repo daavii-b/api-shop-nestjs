@@ -41,6 +41,13 @@ O código fica na pasta do projeto, montada em `/app`. O `node_modules` fica num
 
 O container já vem com `git` e `gh`. O VS Code copia o seu `.gitconfig` e encaminha o agente SSH do host. Para usar o `gh`, rode `gh auth login` uma vez no terminal do container. O login se perde quando o container é recriado.
 
+O terminal usa zsh com oh-my-zsh, e a configuração do projeto está em `.devcontainer/zshrc`:
+
+- sugestões automáticas a partir do histórico (→ aceita a sugestão) e destaque de sintaxe enquanto você digita;
+- ↑/↓ buscam no histórico pelo que já foi digitado, e Ctrl+R abre a busca fuzzy do `fzf`;
+- o histórico fica no volume `zsh-history` e é compartilhado entre terminais, sobrevivendo ao rebuild;
+- autocomplete do `pnpm`, plugins `git` e `docker`, e `z <pasta>` para pular para diretórios recentes.
+
 ## Compile and run the project
 
 ```bash

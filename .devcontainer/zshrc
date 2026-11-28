@@ -1,0 +1,27 @@
+# Carregado no fim do ~/.zshrc do container (ver post-create.sh)
+
+# Histórico num volume, para sobreviver ao rebuild do container
+HISTFILE=/commandhistory/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY       # grava data e duração de cada comando
+setopt INC_APPEND_HISTORY     # grava assim que o comando roda
+setopt SHARE_HISTORY          # compartilha entre terminais abertos
+setopt HIST_IGNORE_ALL_DUPS   # remove duplicatas antigas
+setopt HIST_IGNORE_SPACE      # comandos iniciados com espaço não vão pro histórico
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY            # !! e afins mostram o comando antes de rodar
+
+# Sugestões vindas do histórico e, se não houver, do autocomplete
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+
+# ↑/↓ buscam no histórico pelo que já foi digitado
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OA' history-substring-search-up
+bindkey '^[OB' history-substring-search-down
+
+# Autocomplete de scripts e pacotes do pnpm
+if command -v pnpm >/dev/null; then
+  eval "$(pnpm completion zsh 2>/dev/null)"
+fi

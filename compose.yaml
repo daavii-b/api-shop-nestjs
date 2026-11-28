@@ -12,8 +12,11 @@ services:
       - .:/app
       # Mantém o node_modules do container (musl) separado do host (glibc)
       - node_modules:/app/node_modules
+      # Histórico do zsh do dev container, preservado entre rebuilds
+      - zsh-history:/commandhistory
     ports:
       - '3000:3000'
 
 volumes:
   node_modules:
+  zsh-history:
