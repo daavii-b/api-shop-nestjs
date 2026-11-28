@@ -31,6 +31,23 @@
 $ pnpm install
 ```
 
+## Dev container (VS Code)
+
+1. Com o Docker em execução, abra o projeto no VS Code com a extensão [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) instalada.
+2. Na paleta de comandos, selecione **Dev Containers: Reopen in Container**. Na primeira abertura, o VS Code monta o container a partir do `compose.yaml` e instala as dependências com `pnpm install --frozen-lockfile`.
+3. No terminal integrado, rode `pnpm start:dev`. A porta 3000 é encaminhada para o host.
+
+O código fica na pasta do projeto, montada em `/app`. O `node_modules` fica num volume do Docker, separado do host, porque os binários nativos (oxlint, rolldown) são diferentes no Alpine (musl) e no host (glibc). Depois de puxar alterações no lockfile, rode `pnpm install --frozen-lockfile` dentro do container.
+
+O container já vem com `git` e `gh`. O VS Code copia o seu `.gitconfig` e encaminha o agente SSH do host. Para usar o `gh`, rode `gh auth login` uma vez no terminal do container. O login se perde quando o container é recriado.
+
+O terminal usa zsh com oh-my-zsh, e a configuração do projeto está em `.devcontainer/zshrc`:
+
+- sugestões automáticas a partir do histórico (→ aceita a sugestão) e destaque de sintaxe enquanto você digita;
+- ↑/↓ buscam no histórico pelo que já foi digitado, e Ctrl+R abre a busca fuzzy do `fzf`;
+- o histórico fica no volume `zsh-history` e é compartilhado entre terminais, sobrevivendo ao rebuild;
+- autocomplete do `pnpm`, plugins `git` e `docker`, e `z <pasta>` para pular para diretórios recentes.
+
 ## Compile and run the project
 
 ```bash

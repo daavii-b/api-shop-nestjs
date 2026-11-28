@@ -1,0 +1,39 @@
+// Formato: https://containers.dev/implementors/json_reference/
+{
+  "name": "API Shop",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "app",
+  "workspaceFolder": "/app",
+  // Mantém o container vivo sem rodar o CMD (pnpm start:dev) antes do install
+  "overrideCommand": true,
+  "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "node",
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "configureZshAsDefaultShell": true,
+      "upgradePackages": false
+    },
+    // git já vem no .zshrc padrão; zsh-syntax-highlighting precisa vir antes de history-substring-search
+    "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
+      "username": "node",
+      "plugins": "docker z fzf zsh-autosuggestions zsh-syntax-highlighting history-substring-search",
+      "omzPlugins": "https://github.com/zsh-users/zsh-autosuggestions https://github.com/zsh-users/zsh-syntax-highlighting"
+    },
+    "ghcr.io/devcontainer-config/features/dot-config:5": {}
+  },
+  "forwardPorts": [3000],
+  "postCreateCommand": "sh .devcontainer/post-create.sh",
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "oxc.oxc-vscode",
+        "editorconfig.editorconfig",
+        "vitest.explorer"
+      ]
+    }
+  }
+}

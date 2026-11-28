@@ -1,12 +1,19 @@
 FROM node:26-alpine
 
-RUN apk add --no-cache openssl
+# bash, git e libstdc++ são exigidos pelo VS Code Server dentro do dev container
+RUN apk add --no-cache bash fzf git github-cli libstdc++ openssh-client openssl
 
 COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
 
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 WORKDIR /app
+
+# Os volumes de node_modules e do histórico herdam o dono destas pastas na primeira montagem
+RUN mkdir -p node_modules /commandhistory && chown -R node:node /app /commandhistory
+
+# O .zprofile gerado pelas features carrega ~/.profile, que não existe na imagem
+RUN install -o node -g node -m 644 /dev/null /home/node/.profile
 
 # O usuário "node" (uid 1000) já existe na imagem oficial
 USER node
