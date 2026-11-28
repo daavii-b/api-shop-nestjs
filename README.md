@@ -39,6 +39,8 @@ $ pnpm install
 
 O código fica na pasta do projeto, montada em `/app`. O `node_modules` fica num volume do Docker, separado do host, porque os binários nativos (oxlint, rolldown) são diferentes no Alpine (musl) e no host (glibc). Depois de puxar alterações no lockfile, rode `pnpm install --frozen-lockfile` dentro do container.
 
+O container já vem com `git` e `gh`. O VS Code copia o seu `.gitconfig` e encaminha o agente SSH do host. Para usar o `gh`, rode `gh auth login` uma vez no terminal do container. O login se perde quando o container é recriado.
+
 ## Compile and run the project
 
 ```bash
